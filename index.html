@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF Görüntüleyici — Sınırsız Zoom</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <span class="brand">PDF Görüntüleyici</span>
+      <input id="fileInput" type="text" placeholder="PDF dosya yolu (örn: katalog.pdf)" value="katalog.pdf" />
+      <button id="loadBtn">Yükle</button>
+    </div>
+    <div class="right">
+      <button id="prevBtn">Önceki</button>
+      <span id="pageInfo">1 / ?</span>
+      <button id="nextBtn">Sonraki</button>
+      <button id="zoomOutBtn">−</button>
+      <span id="zoomInfo">100%</span>
+      <button id="zoomInBtn">＋</button>
+    </div>
+  </header>
+
+  <main id="viewerContainer">
+    <canvas id="pdfCanvas"></canvas>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.worker.min.js";
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
